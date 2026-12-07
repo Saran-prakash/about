@@ -1,754 +1,455 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>J Saran Prakash — Software Developer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <style>
-    /* ── RESET & TOKENS ─────────────────────────────── */
-    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
-    :root {
-      --ink:   #0f0e0d;
-      --paper: #f5f2ec;
-      --cream: #ede9df;
-      --accent:#c0392b;
-      --gold:  #d4a84b;
-      --muted: #7a7060;
-      --card:  #ffffff;
-      --shadow: 0 4px 24px rgba(15,14,13,.08);
-      --r: 12px;
-      --ff-head: 'DM Serif Display', Georgia, serif;
-      --ff-body: 'DM Sans', sans-serif;
-    }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: var(--ff-body);
-      background: var(--paper);
-      color: var(--ink);
-      line-height: 1.65;
-      overflow-x: hidden;
-    }
-
-    /* ── NOISE TEXTURE OVERLAY ──────────────────────── */
-    body::before {
-      content:'';
-      position:fixed; inset:0; pointer-events:none; z-index:9999;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
-      opacity:.4;
-    }
-
-    /* ── NAV ────────────────────────────────────────── */
-    header {
-      position: sticky; top:0; z-index:100;
-      background: rgba(245,242,236,.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(15,14,13,.08);
-    }
-    nav {
-      max-width: 1200px; margin: 0 auto;
-      display:flex; justify-content:space-between; align-items:center;
-      padding: .85rem 2rem;
-    }
-    .logo {
-      font-family: var(--ff-head);
-      font-size: 1.3rem;
-      color: var(--ink);
-      letter-spacing: .02em;
-    }
-    .logo span { color: var(--accent); }
-    nav ul { list-style:none; display:flex; gap:.2rem; flex-wrap:wrap; }
-    nav ul li a {
-      text-decoration:none; color: var(--muted);
-      font-size:.82rem; font-weight:500; letter-spacing:.05em;
-      text-transform:uppercase;
-      padding:.4rem .75rem; border-radius:30px;
-      transition: all .2s;
-    }
-    nav ul li a:hover { background: var(--ink); color: var(--paper); }
-    .menu-toggle { display:none; flex-direction:column; gap:5px; cursor:pointer; }
-    .menu-toggle span { height:2px; width:22px; background:var(--ink); border-radius:2px; transition:.3s; }
-
-    /* ── HERO ────────────────────────────────────────── */
-    #home {
-      min-height: 92vh;
-      max-width:1200px; margin:0 auto;
-      display:grid; grid-template-columns:1fr 420px;
-      align-items:center; gap:3rem;
-      padding: 5rem 2rem 4rem;
-    }
-    .hero-left { animation: fadeUp .8s ease both; }
-    .hero-badge {
-      display:inline-flex; align-items:center; gap:.5rem;
-      background: var(--cream); border:1px solid rgba(15,14,13,.1);
-      padding:.35rem 1rem; border-radius:30px;
-      font-size:.78rem; font-weight:600; letter-spacing:.1em;
-      text-transform:uppercase; color: var(--accent);
-      margin-bottom: 1.5rem;
-    }
-    .hero-badge .pulse {
-      width:8px; height:8px; background:var(--accent); border-radius:50%;
-      animation: pulse 1.8s ease infinite;
-    }
-    @keyframes pulse { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.4);opacity:.6} }
-
-    h1.hero-name {
-      font-family: var(--ff-head);
-      font-size: clamp(2.8rem, 5vw, 4.8rem);
-      line-height:1.05; color: var(--ink);
-      margin-bottom:1.2rem;
-    }
-    h1.hero-name em { color:var(--accent); font-style:italic; }
-    .hero-bio {
-      font-size:1.05rem; color:var(--muted); max-width:520px;
-      margin-bottom:2rem; line-height:1.8;
-    }
-    .hero-actions { display:flex; gap:1rem; flex-wrap:wrap; align-items:center; }
-    .btn-primary {
-      background:var(--ink); color:var(--paper);
-      padding:.8rem 1.8rem; border-radius:30px;
-      text-decoration:none; font-weight:600; font-size:.9rem;
-      transition: all .25s; border:2px solid var(--ink);
-      display:inline-flex; align-items:center; gap:.5rem;
-    }
-    .btn-primary:hover { background:var(--accent); border-color:var(--accent); }
-    .btn-outline {
-      background:transparent; color:var(--ink);
-      padding:.8rem 1.8rem; border-radius:30px;
-      text-decoration:none; font-weight:600; font-size:.9rem;
-      border:2px solid var(--ink); transition: all .25s;
-    }
-    .btn-outline:hover { background:var(--ink); color:var(--paper); }
-    .hero-socials { display:flex; gap:.7rem; margin-top:1.4rem; }
-    .hero-socials a {
-      width:40px; height:40px; border-radius:50%;
-      border:1.5px solid rgba(15,14,13,.2);
-      display:grid; place-items:center;
-      color:var(--muted); font-size:.9rem;
-      text-decoration:none; transition: all .25s;
-    }
-    .hero-socials a:hover { background:var(--ink); color:var(--paper); border-color:var(--ink); }
-
-    /* Hero image frame */
-    .hero-right {
-      position:relative;
-      animation: fadeUp .8s .2s ease both;
-    }
-    .hero-img-wrap {
-      position:relative; border-radius:var(--r);
-      overflow:hidden;
-      aspect-ratio:4/5;
-      background: var(--cream);
-    }
-    .hero-img-wrap img {
-      width:100%; height:100%; object-fit:cover; display:block;
-    }
-    .hero-img-wrap::before {
-      content:'';
-      position:absolute; inset:0;
-      background: linear-gradient(135deg, rgba(192,57,43,.12) 0%, transparent 60%);
-      z-index:1;
-    }
-    .hero-badge-float {
-      position:absolute; bottom:-1.2rem; left:-1.5rem; z-index:2;
-      background: var(--card); border-radius:var(--r);
-      padding:1rem 1.4rem; box-shadow: var(--shadow);
-      display:flex; align-items:center; gap:.8rem;
-    }
-    .hero-badge-float .num {
-      font-family: var(--ff-head);
-      font-size:2rem; color:var(--accent); line-height:1;
-    }
-    .hero-badge-float .label { font-size:.78rem; color:var(--muted); line-height:1.3; font-weight:500; }
-
-    /* ── SECTION HEADERS ────────────────────────────── */
-    .section { max-width:1200px; margin:0 auto; padding:5rem 2rem; }
-    .section-label {
-      font-size:.75rem; font-weight:700; letter-spacing:.15em;
-      text-transform:uppercase; color:var(--accent);
-      margin-bottom:.6rem;
-    }
-    .section-title {
-      font-family:var(--ff-head);
-      font-size: clamp(2rem,4vw,3rem);
-      color:var(--ink); line-height:1.1; margin-bottom:2.5rem;
-    }
-    .divider {
-      width:48px; height:3px;
-      background:var(--accent);
-      border-radius:2px; margin-bottom:2.5rem;
-    }
-
-    /* ── ABOUT / SUMMARY ────────────────────────────── */
-    #about { background: var(--cream); }
-    .about-inner { max-width:1200px; margin:0 auto; padding:5rem 2rem; }
-    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; }
-    .contact-cards { display:flex; flex-direction:column; gap:1rem; }
-    .contact-card {
-      background:var(--card); border-radius:var(--r);
-      padding:1rem 1.4rem; display:flex; align-items:center; gap:1rem;
-      box-shadow:var(--shadow); transition: transform .25s;
-    }
-    .contact-card:hover { transform:translateX(6px); }
-    .contact-card .icon {
-      width:42px; height:42px; border-radius:10px;
-      background:var(--ink); color:var(--paper);
-      display:grid; place-items:center; font-size:.95rem; flex-shrink:0;
-    }
-    .contact-card strong { display:block; font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
-    .contact-card p { font-size:.95rem; color:var(--ink); font-weight:500; }
-    .summary-block { display:flex; flex-direction:column; gap:1rem; }
-    .summary-block p { color:var(--muted); line-height:1.85; font-size:1rem; }
-
-    /* ── EXPERIENCE ─────────────────────────────────── */
-    .exp-grid { display:grid; grid-template-columns:1fr 1fr; gap:2rem; }
-    .exp-card {
-      background:var(--card); border-radius:var(--r);
-      padding:1.8rem; box-shadow:var(--shadow);
-      position:relative; overflow:hidden;
-      transition: transform .25s, box-shadow .25s;
-    }
-    .exp-card:hover { transform:translateY(-4px); box-shadow:0 12px 40px rgba(15,14,13,.12); }
-    .exp-card::before {
-      content:''; position:absolute; top:0; left:0;
-      width:4px; height:100%; background:var(--accent);
-      border-radius:4px 0 0 4px;
-    }
-    .exp-icon {
-      width:44px; height:44px; border-radius:10px;
-      background:var(--paper); display:grid; place-items:center;
-      color:var(--accent); font-size:1.1rem; margin-bottom:1rem;
-    }
-    .exp-card h3 { font-size:1rem; font-weight:600; color:var(--ink); margin-bottom:.25rem; }
-    .exp-card .role { font-size:.88rem; color:var(--accent); font-weight:600; margin-bottom:.5rem; }
-    .exp-card .period {
-      font-size:.78rem; color:var(--muted); font-weight:500;
-      background:var(--paper); display:inline-block;
-      padding:.25rem .75rem; border-radius:20px; margin-bottom:.9rem;
-    }
-    .exp-bullets { list-style:none; display:flex; flex-direction:column; gap:.4rem; }
-    .exp-bullets li { font-size:.88rem; color:var(--muted); padding-left:1.2rem; position:relative; }
-    .exp-bullets li::before { content:'→'; position:absolute; left:0; color:var(--accent); font-size:.8rem; }
-
-    /* ── EDUCATION ──────────────────────────────────── */
-    #education { background:var(--cream); }
-    .edu-inner { max-width:1200px; margin:0 auto; padding:5rem 2rem; }
-    .edu-timeline { display:flex; flex-direction:column; gap:0; position:relative; }
-    .edu-timeline::before {
-      content:''; position:absolute; left:22px; top:0; bottom:0;
-      width:2px; background:rgba(15,14,13,.1);
-    }
-    .edu-item {
-      display:flex; gap:2rem; padding:0 0 3rem 0;
-      animation: fadeUp .6s ease both;
-    }
-    .edu-dot {
-      width:44px; height:44px; border-radius:50%;
-      background:var(--ink); color:var(--paper);
-      display:grid; place-items:center; font-size:1rem;
-      flex-shrink:0; position:relative; z-index:1;
-      border:3px solid var(--paper);
-    }
-    .edu-content { background:var(--card); border-radius:var(--r); padding:1.6rem; flex:1; box-shadow:var(--shadow); }
-    .edu-content h3 { font-size:1.05rem; font-weight:600; color:var(--ink); margin-bottom:.3rem; }
-    .edu-content .inst { color:var(--accent); font-weight:600; font-size:.9rem; margin-bottom:.4rem; }
-    .edu-content .year {
-      font-size:.78rem; color:var(--muted); font-weight:600;
-      background:var(--paper); padding:.25rem .75rem;
-      border-radius:20px; display:inline-block; margin-bottom:.8rem;
-    }
-    .edu-content p { font-size:.88rem; color:var(--muted); line-height:1.7; }
-
-    /* ── PUBLICATIONS ───────────────────────────────── */
-    .pub-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; }
-    .pub-card {
-      background:var(--card); border-radius:var(--r);
-      padding:1.6rem; box-shadow:var(--shadow);
-      display:flex; flex-direction:column; gap:.6rem;
-      transition: transform .25s;
-    }
-    .pub-card:hover { transform:translateY(-4px); }
-    .pub-tag {
-      font-size:.7rem; font-weight:700; letter-spacing:.1em;
-      text-transform:uppercase; color:var(--accent);
-    }
-    .pub-card h4 { font-size:.95rem; font-weight:600; color:var(--ink); line-height:1.5; }
-    .pub-journal { font-size:.82rem; color:var(--muted); }
-    .pub-link {
-      margin-top:auto; font-size:.82rem; font-weight:600;
-      color:var(--ink); text-decoration:none;
-      display:inline-flex; align-items:center; gap:.4rem;
-      padding-top:.4rem; border-top:1px solid var(--cream);
-      transition:color .2s;
-    }
-    .pub-link:hover { color:var(--accent); }
-
-    /* ── SKILLS ─────────────────────────────────────── */
-    #skills-sec { background:var(--cream); }
-    .skills-inner { max-width:1200px; margin:0 auto; padding:5rem 2rem; }
-    .skills-all { display:grid; grid-template-columns:1fr 1fr 1fr; gap:2.5rem; }
-    .skill-group h3 {
-      font-size:.75rem; font-weight:700; letter-spacing:.15em;
-      text-transform:uppercase; color:var(--muted);
-      margin-bottom:1rem; padding-bottom:.5rem;
-      border-bottom:1px solid rgba(15,14,13,.1);
-    }
-    .skill-tags { display:flex; flex-wrap:wrap; gap:.5rem; }
-    .skill-tag {
-      background:var(--card); color:var(--ink);
-      border:1px solid rgba(15,14,13,.1);
-      padding:.4rem .9rem; border-radius:30px;
-      font-size:.82rem; font-weight:500;
-      display:inline-flex; align-items:center; gap:.4rem;
-      transition: all .2s;
-    }
-    .skill-tag:hover { background:var(--ink); color:var(--paper); border-color:var(--ink); }
-    .skill-tag i { font-size:.8rem; color:var(--accent); }
-    .skill-tag:hover i { color:var(--paper); }
-
-    /* Soft skills */
-    .soft-row { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:.5rem; }
-    .soft-pill {
-      background:var(--ink); color:var(--paper);
-      padding:.45rem 1.1rem; border-radius:30px;
-      font-size:.83rem; font-weight:500;
-      display:inline-flex; align-items:center; gap:.5rem;
-    }
-    .soft-pill i { font-size:.8rem; color:var(--gold); }
-
-    /* ── VOLUNTEERING ───────────────────────────────── */
-    .vol-card {
-      background:var(--card); border-radius:var(--r);
-      padding:2rem; box-shadow:var(--shadow);
-      display:grid; grid-template-columns:auto 1fr; gap:2rem; align-items:start;
-    }
-    .vol-badge {
-      width:60px; height:60px; border-radius:50%;
-      background:var(--ink); color:var(--paper);
-      display:grid; place-items:center; font-size:1.4rem;
-    }
-    .vol-info h3 { font-size:1.15rem; font-weight:600; color:var(--ink); margin-bottom:.3rem; }
-    .vol-info .org { color:var(--accent); font-weight:600; font-size:.9rem; margin-bottom:.4rem; }
-    .vol-info .dur {
-      font-size:.78rem; background:var(--paper); padding:.25rem .75rem;
-      border-radius:20px; color:var(--muted); display:inline-block; margin-bottom:.9rem;
-    }
-    .vol-info p { font-size:.9rem; color:var(--muted); line-height:1.75; margin-bottom:.6rem; }
-    .awards { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.5rem; }
-    .award-tag {
-      background:linear-gradient(135deg,#d4a84b,#e8c270);
-      color:#fff; padding:.3rem .9rem; border-radius:20px;
-      font-size:.78rem; font-weight:700;
-      display:inline-flex; align-items:center; gap:.4rem;
-    }
-
-    /* ── CONTACT ────────────────────────────────────── */
-    #contact { background:var(--ink); }
-    .contact-inner { max-width:1200px; margin:0 auto; padding:5rem 2rem; }
-    .contact-inner .section-label { color:rgba(245,242,236,.5); }
-    .contact-inner .section-title { color:var(--paper); }
-    .contact-form-wrap { max-width:600px; }
-    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
-    .form-group { display:flex; flex-direction:column; gap:.4rem; margin-bottom:1rem; }
-    .form-group label { font-size:.8rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:rgba(245,242,236,.5); }
-    .form-group input,
-    .form-group textarea {
-      background: rgba(245,242,236,.06);
-      border: 1px solid rgba(245,242,236,.15);
-      color:var(--paper); padding:.85rem 1rem;
-      border-radius:8px; font-family:var(--ff-body);
-      font-size:.95rem; transition: border-color .2s;
-      outline:none; resize:vertical;
-    }
-    .form-group input:focus,
-    .form-group textarea:focus { border-color:var(--accent); }
-    .form-group textarea { min-height:130px; }
-    .btn-send {
-      background:var(--accent); color:#fff;
-      border:none; padding:.9rem 2.2rem;
-      border-radius:30px; font-family:var(--ff-body);
-      font-size:.95rem; font-weight:700; cursor:pointer;
-      transition: all .25s; display:inline-flex; align-items:center; gap:.5rem;
-    }
-    .btn-send:hover { background:#a93226; transform:translateY(-2px); }
-
-    /* ── FOOTER ──────────────────────────────────────── */
-    footer {
-      background:var(--ink); border-top:1px solid rgba(245,242,236,.08);
-      padding:1.5rem 2rem; text-align:center;
-      font-size:.82rem; color:rgba(245,242,236,.35);
-    }
-    footer strong { color:var(--accent); }
-
-    /* ── SCROLL ANIMATIONS ──────────────────────────── */
-    @keyframes fadeUp {
-      from { opacity:0; transform:translateY(24px); }
-      to   { opacity:1; transform:translateY(0); }
-    }
-    .reveal { opacity:0; transform:translateY(28px); transition: opacity .7s ease, transform .7s ease; }
-    .reveal.visible { opacity:1; transform:none; }
-
-    /* ── RESPONSIVE ─────────────────────────────────── */
-    @media (max-width:900px) {
-      #home { grid-template-columns:1fr; padding:3rem 1.5rem; }
-      .hero-right { order:-1; max-width:320px; margin:0 auto; }
-      .about-grid { grid-template-columns:1fr; gap:2.5rem; }
-      .exp-grid { grid-template-columns:1fr; }
-      .pub-grid { grid-template-columns:1fr; }
-      .skills-all { grid-template-columns:1fr 1fr; }
-      .vol-card { grid-template-columns:1fr; }
-    }
-    @media (max-width:600px) {
-      nav ul { display:none; flex-direction:column; background:var(--paper); position:absolute; top:60px; left:0; width:100%; padding:1rem; box-shadow:var(--shadow); }
-      nav ul.active { display:flex; }
-      .menu-toggle { display:flex; }
-      .skills-all { grid-template-columns:1fr; }
-      .form-row { grid-template-columns:1fr; }
-      .hero-badge-float { left:0; bottom:-1rem; }
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>J Saran Prakash | Full Stack Developer (PHP, JavaScript, AI Integrations)</title>
+  <meta name="description" content="J Saran Prakash: Full Stack Developer in Bengaluru with 3+ years building EdTech platforms in PHP, JavaScript, MySQL and AWS, specialising in AI integrations with the Claude and OpenAI APIs.">
+  <meta property="og:title" content="J Saran Prakash | Full Stack Developer">
+  <meta property="og:description" content="Full Stack Developer: PHP, JavaScript, MySQL, AWS and AI integrations (Claude & OpenAI APIs).">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<!-- ── HEADER ──────────────────────────────────────── -->
-<header>
-  <nav>
-    <div class="logo">Saran <span>Prakash</span></div>
-    <div class="menu-toggle" id="menu-toggle">
-      <span></span><span></span><span></span>
-    </div>
-    <ul id="nav-links">
-      <li><a href="#home">Home</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#education">Education</a></li>
-      <li><a href="#publications">Publications</a></li>
-      <li><a href="#skills-sec">Skills</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
-</header>
+  <a class="skip" href="#main">Skip to content</a>
 
-<!-- ── HERO ─────────────────────────────────────────── -->
-<div id="home">
-  <div class="hero-left">
-    <div class="hero-badge">
-      <span class="pulse"></span>
-      Available for opportunities
+  <header class="nav" id="top">
+    <div class="wrap nav-in">
+      <a href="#top" class="brand" aria-label="Saran Prakash, back to top">
+        <span class="brand-mark">SP</span>
+        <span class="brand-name">Saran Prakash</span>
+      </a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="nav-links" class="nav-links" aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#research">Research</a>
+        <a href="#education">Education</a>
+        <a href="#contact" class="nav-cta">Contact</a>
+      </nav>
     </div>
-    <h1 class="hero-name">
-      J Saran<br /><em>Prakash</em>
-    </h1>
-    <p class="hero-bio">
-      Full-Stack Software Developer with 3+ years of experience building responsive, high-performance web applications. Specialising in PHP, jQuery, DynamoDB and AI-driven integrations.
-    </p>
-    <div class="hero-actions">
-      <a href="resume.pdf" download class="btn-primary resume-btn"><i class="fas fa-download resume-btn"></i> Download CV</a>
-      <a href="#contact" class="btn-outline">Get in Touch</a>
-    </div>
-    <div class="hero-socials">
-      <a href="mailto:saranprakash50@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
-      <a href="https://www.linkedin.com/in/saranprakash/" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-      <a href="https://github.com/Saran-prakash" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
-    </div>
-  </div>
+  </header>
 
-  <div class="hero-right">
-    <div class="hero-img-wrap">
-      <img src="saranpng.png" alt="J Saran Prakash" />
-    </div>
-    <div class="hero-badge-float">
-      <div class="num">3+</div>
-      <div class="label">Years of<br/>Experience</div>
-    </div>
-  </div>
-</div>
+  <main id="main">
 
-<!-- ── ABOUT / SUMMARY ───────────────────────────────── -->
-<div id="about">
-  <div class="about-inner">
-    <p class="section-label reveal">Professional Summary</p>
-    <h2 class="section-title reveal">Who I Am</h2>
-    <div class="divider reveal"></div>
-    <div class="about-grid">
-      <div class="summary-block reveal">
-      
-        <p>Results-driven <strong>Full-Stack Developer</strong> with a strong track record of designing and delivering scalable, high-performance web applications. Passionate about writing clean, maintainable code and creating intuitive, user-centric digital experiences.</p>
-      
-        <p>Experienced in <strong>PHP, jQuery, DynamoDB</strong>, and a robust frontend ecosystem. Skilled in integrating advanced <strong>AI-driven solutions</strong> into production environments, while also mentoring interns and contributing to a collaborative and growth-focused team culture.</p>
-      
-        <p>Committed to leveraging expertise in software engineering and cloud technologies to build innovative solutions and drive impact within forward-thinking organizations.</p>
-      
-        <a href="#contact" class="btn-primary" style="width:fit-content;margin-top:.5rem">
-          <i class="fas fa-paper-plane"></i> Let's Talk
-        </a>
-      
-      </div>
-      <div class="contact-cards reveal">
-        <div class="contact-card">
-          <div class="icon"><i class="fas fa-envelope"></i></div>
-          <div><strong>Email</strong><p>saranprakash50@gmail.com</p></div>
-        </div>
-        <div class="contact-card">
-          <div class="icon"><i class="fab fa-linkedin-in"></i></div>
-          <div><strong>LinkedIn</strong><p>linkedin.com/in/saranprakash</p></div>
-        </div>
-        <div class="contact-card">
-          <div class="icon"><i class="fas fa-phone"></i></div>
-          <div><strong>Phone</strong><p>+91 938 001 6636</p></div>
-        </div>
-        <div class="contact-card">
-          <div class="icon"><i class="fab fa-github"></i></div>
-          <div><strong>GitHub</strong><p>github.com/Saran-prakash</p></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ── EXPERIENCE ────────────────────────────────────── -->
-<div id="experience" class="section">
-  <p class="section-label reveal">Career</p>
-  <h2 class="section-title reveal">Work Experience</h2>
-  <div class="divider reveal"></div>
-  <div class="exp-grid">
-    <div class="exp-card reveal">
-      <div class="exp-icon"><i class="fas fa-briefcase"></i></div>
-      <h3>Lumos Learning India Pvt Ltd</h3>
-      <p class="role">Software Developer</p>
-      <span class="period">June 2023 — Present</span>
-      <ul class="exp-bullets">
-        <li>Full-stack development with PHP, jQuery & DynamoDB</li>
-        <li>Integrated ChatGPT API for enhanced functionality</li>
-        <li>Managed backend with DynamoDB & MySQL</li>
-        <li>Mentored multiple interns across technologies</li>
-        <li>Built web services & resolved responsive issues</li>
-      </ul>
-    </div>
-    <div class="exp-card reveal">
-      <div class="exp-icon"><i class="fas fa-laptop-code"></i></div>
-      <h3>Lumos Learning India Pvt Ltd</h3>
-      <p class="role">Intern — Software Developer</p>
-      <span class="period">Jan 2023 — May 2023</span>
-      <ul class="exp-bullets">
-        <li>Assisted in full-stack development tasks</li>
-        <li>Contributed to frontend UI components</li>
-        <li>Participated in code reviews & team sprints</li>
-      </ul>
-    </div>
-    <div class="exp-card reveal">
-      <div class="exp-icon"><i class="fas fa-shield-alt"></i></div>
-      <h3>Gurugram Police Cyber Cell</h3>
-      <p class="role">Cyber Security Intern</p>
-      <span class="period">June 2021 — July 2021</span>
-      <ul class="exp-bullets">
-        <li>Assisted in cyber crime investigation workflows</li>
-        <li>Analysed digital evidence and threat patterns</li>
-      </ul>
-    </div>
-    <div class="exp-card reveal">
-      <div class="exp-icon"><i class="fas fa-user-shield"></i></div>
-      <h3>Kerala Police</h3>
-      <p class="role">Internship</p>
-      <span class="period">October 2019</span>
-      <ul class="exp-bullets">
-        <li>Observed investigative and security procedures</li>
-        <li>Gained exposure to law enforcement operations</li>
-      </ul>
-    </div>
-  </div>
-</div>
-
-<!-- ── EDUCATION ─────────────────────────────────────── -->
-<div id="education">
-  <div class="edu-inner">
-    <p class="section-label reveal">Academic Background</p>
-    <h2 class="section-title reveal">Education</h2>
-    <div class="divider reveal"></div>
-    <div class="edu-timeline">
-      <div class="edu-item reveal">
-        <div class="edu-dot"><i class="fas fa-graduation-cap"></i></div>
-        <div class="edu-content">
-          <h3>Master of Science in CS &amp; IT</h3>
-          <p class="inst">Jain University</p>
-          <span class="year">2021 – 2023</span>
-          <p>Member of the Tech Club; collaborated on projects and workshops fostering a strong industry network. Actively participated in hackathons and competitions.</p>
-        </div>
-      </div>
-      <div class="edu-item reveal">
-        <div class="edu-dot"><i class="fas fa-flask"></i></div>
-        <div class="edu-content">
-          <h3>Bachelor of Science in Forensic Science (Hons)</h3>
-          <p class="inst">Jain University</p>
-          <span class="year">May 2018 – May 2021</span>
-          <p>Engaged in forensic data analysis and investigative research. Participated in seminars and conferences on emerging technologies in forensics.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ── PUBLICATIONS ──────────────────────────────────── -->
-<div id="publications" class="section">
-  <p class="section-label reveal">Research</p>
-  <h2 class="section-title reveal">Publications &amp; Patents</h2>
-  <div class="divider reveal"></div>
-  <div class="pub-grid">
-    <div class="pub-card reveal">
-      <span class="pub-tag">Journal Article</span>
-      <h4>Big Data Analytics and Machine Learning for Sales Prediction: A Comparative Study</h4>
-      <p class="pub-journal"><i class="fas fa-calendar-alt" style="color:var(--accent)"></i> JETIR · Mar 2023</p>
-      <a href="https://www.jetir.org/view?paper=JETIR2303627" target="_blank" class="pub-link">Read Paper <i class="fas fa-arrow-right"></i></a>
-    </div>
-    <div class="pub-card reveal">
-      <span class="pub-tag">Journal Article</span>
-      <h4>Digital Devices Dependency &amp; Its Impact On Health During Covid</h4>
-      <p class="pub-journal"><i class="fas fa-calendar-alt" style="color:var(--accent)"></i> EPRA International Journal · Jun 2021</p>
-      <a href="https://eprajournals.com/IJMR/article/5210" target="_blank" class="pub-link">Read Paper <i class="fas fa-arrow-right"></i></a>
-    </div>
-    <div class="pub-card reveal">
-      <span class="pub-tag">Journal Article</span>
-      <h4>Fuel Efficiency Prediction using Big Data Analytics: A Machine Learning Approach</h4>
-      <p class="pub-journal"><i class="fas fa-calendar-alt" style="color:var(--accent)"></i> JETIR · 2022</p>
-      <a href="#" class="pub-link" style="opacity:.5;pointer-events:none;">Coming Soon <i class="fas fa-clock"></i></a>
-    </div>
-    <div class="pub-card reveal">
-      <span class="pub-tag" style="color:var(--gold)">Patent</span>
-      <h4>Digital Inscriptions</h4>
-      <p class="pub-journal" style="font-size:.78rem;"><strong>Patent ID:</strong> 202241076662</p>
-      <p style="font-size:.85rem;color:var(--muted);line-height:1.65;">A website designed to verbalize the richness of history to the modern world, connecting researchers, scholars, and the public.</p>
-    </div>
-  </div>
-</div>
-
-<!-- ── SKILLS ─────────────────────────────────────────── -->
-<div id="skills-sec">
-  <div class="skills-inner">
-    <p class="section-label reveal">Capabilities</p>
-    <h2 class="section-title reveal">Skills &amp; Tools</h2>
-    <div class="divider reveal"></div>
-    <div class="skills-all">
-      <div class="skill-group reveal">
-        <h3>Technical Skills</h3>
-        <div class="skill-tags">
-          <span class="skill-tag"><i class="fab fa-php"></i> PHP</span>
-          <span class="skill-tag"><i class="fab fa-js-square"></i> JavaScript</span>
-          <span class="skill-tag"><i class="fab fa-jquery"></i> jQuery</span>
-          <span class="skill-tag"><i class="fab fa-html5"></i> HTML5</span>
-          <span class="skill-tag"><i class="fab fa-css3-alt"></i> CSS3</span>
-          <span class="skill-tag"><i class="fab fa-bootstrap"></i> Bootstrap</span>
-          <span class="skill-tag"><i class="fas fa-database"></i> MySQL</span>
-          <span class="skill-tag"><i class="fas fa-cloud"></i> DynamoDB</span>
-          <span class="skill-tag"><i class="fas fa-database"></i> NoSQL</span>
-          <span class="skill-tag"><i class="fas fa-mobile-alt"></i> Responsive Design</span>
-          <span class="skill-tag"><i class="fas fa-bug"></i> Debugging</span>
-          <span class="skill-tag"><i class="fas fa-cogs"></i> Web Services</span>
-        </div>
-      </div>
-      <div class="skill-group reveal">
-        <h3>Tools &amp; Platforms</h3>
-        <div class="skill-tags">
-          <span class="skill-tag"><i class="fab fa-microsoft"></i> VS Code</span>
-          <span class="skill-tag"><i class="fas fa-code"></i> Sublime Text</span>
-          <span class="skill-tag"><i class="fas fa-paper-plane"></i> Postman</span>
-          <span class="skill-tag"><i class="fas fa-file-excel"></i> Excel</span>
-          <span class="skill-tag"><i class="fas fa-file-word"></i> Word</span>
-          <span class="skill-tag"><i class="fas fa-file-powerpoint"></i> PowerPoint</span>
-          <span class="skill-tag"><i class="fab fa-github"></i> GitHub</span>
-        </div>
-      </div>
-      <div class="skill-group reveal">
-        <h3>Soft Skills</h3>
-        <div class="soft-row">
-          <span class="soft-pill"><i class="fas fa-users"></i> Team Player</span>
-          <span class="soft-pill"><i class="fas fa-lightbulb"></i> Critical Thinking</span>
-          <span class="soft-pill"><i class="fas fa-brain"></i> Reasoning</span>
-          <span class="soft-pill"><i class="fas fa-clock"></i> Time Management</span>
-          <span class="soft-pill"><i class="fas fa-adjust"></i> Adaptability</span>
-          <span class="soft-pill"><i class="fas fa-chalkboard-teacher"></i> Mentoring</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ── VOLUNTEERING ──────────────────────────────────── -->
-<div id="volunteering" class="section">
-  <p class="section-label reveal">Community</p>
-  <h2 class="section-title reveal">Volunteering</h2>
-  <div class="divider reveal"></div>
-  <div class="vol-card reveal">
-    <div class="vol-badge"><i class="fas fa-campground"></i></div>
-    <div class="vol-info">
-      <h3>Scout Volunteer</h3>
-      <p class="org">The Bharat Scouts &amp; Guides</p>
-      <span class="dur">Jun 2012 – Present · 12+ years</span>
-      <p>Engaged in community service initiatives covering environmental conservation, education, and youth empowerment. Organised workshops and local outreach programmes, developing strong leadership and teamwork skills.</p>
-      <p>Participated in youth empowerment drives that strengthened my ability to lead and collaborate in diverse environments.</p>
-      <div class="awards">
-        <span class="award-tag"><i class="fas fa-medal"></i> Rajyapuraskar Award</span>
-        <span class="award-tag"><i class="fas fa-trophy"></i> Rashtrapati Scout Award</span>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ── CONTACT ───────────────────────────────────────── -->
-<div id="contact">
-  <div class="contact-inner">
-    <p class="section-label">Get in Touch</p>
-    <h2 class="section-title">Let's Work Together</h2>
-    <div class="divider" style="background:var(--accent)"></div>
-    <div class="contact-form-wrap">
-      <form action="https://formspree.io/f/xdkzakry" method="POST">
-        <div class="form-row">
-          <div class="form-group">
-            <label for="name">Your Name</label>
-            <input type="text" id="name" name="name" placeholder="Eg. John Doe" required />
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero-in">
+        <div class="hero-text reveal">
+          <p class="eyebrow"><span class="dot"></span>Software Developer at Lumos Learning · Bengaluru</p>
+          <h1>Hi, I'm Saran.<br>I build web apps and <span class="hl">AI features</span> that people use every day.</h1>
+          <p class="lead">Full Stack Developer with 3+ years building the core, teacher and admin portals of an EdTech platform used daily by schools, working in PHP, JavaScript, MySQL and AWS. I specialise in AI integrations with the Anthropic Claude and OpenAI APIs.</p>
+          <div class="hero-cta">
+            <a href="resume.pdf" download class="btn btn-primary"><i class="fa-solid fa-download"></i> Download Resume</a>
+            <a href="#projects" class="btn btn-ghost">View Projects <i class="fa-solid fa-arrow-right"></i></a>
           </div>
-          <div class="form-group">
-            <label for="email">Your Email</label>
-            <input type="email" id="email" name="email" placeholder="you@example.com" required />
+          <div class="socials">
+            <a href="mailto:saranprakash50@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+            <a href="https://www.linkedin.com/in/saranprakash/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://github.com/Saran-prakash" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
           </div>
         </div>
-        <div class="form-group">
-          <label for="message">Message</label>
-          <textarea id="message" name="message" placeholder="Tell me about your project or opportunity…" required></textarea>
+        <div class="hero-photo reveal">
+          <div class="photo-frame">
+            <img src="saranpng.png" alt="J Saran Prakash" width="460" height="460">
+          </div>
+          <div class="float-card fc-1"><i class="fa-solid fa-robot"></i><div><b>Claude &amp; OpenAI</b><span>AI integrations</span></div></div>
+          <div class="float-card fc-2"><i class="fa-solid fa-code"></i><div><b>Full Stack</b><span>PHP · JS · MySQL</span></div></div>
         </div>
-        <button type="submit" class="btn-send"><i class="fas fa-paper-plane"></i> Send Message</button>
-      </form>
+      </div>
+
+      <div class="wrap">
+        <ul class="stats reveal">
+          <li><b>3+</b><span>Years of experience</span></li>
+          <li><b>30+</b><span>Schools' results released on time</span></li>
+          <li><b>10+</b><span>Interns trained</span></li>
+          <li><b>3</b><span>Research papers &amp; 1 patent</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <div class="wrap about">
+        <div class="sec-head reveal">
+          <p class="kicker">About me</p>
+          <h2>From forensic science to full stack</h2>
+        </div>
+        <div class="about-body reveal">
+          <p>I started out in Forensic Science, then realised what I loved most was the investigation itself. Today I bring the same instinct to software: trace the stack, follow the logs, find the root cause.</p>
+          <p>At <b>Lumos Learning</b>, I build and scale the portals that schools rely on daily, from RESTful web services in PHP and MySQL to responsive, cross-device interfaces. I built a <b>Claude-powered chatbot</b> that assists users across the platform, developed <b>AI-generated summary dashboards</b> for teachers and admins, and shipped production features with <b>OpenAI's ChatGPT</b>.</p>
+          <p>Alongside my day job, I built <b>PinkPOS</b>, a complete billing and inventory system for a cosmetics shop, as a freelance project. I also train interns and currently mentor a full-time developer.</p>
+          <ul class="quick">
+            <li><i class="fa-solid fa-location-dot"></i> Bengaluru, Karnataka</li>
+            <li><i class="fa-solid fa-briefcase"></i> Software Developer, Lumos Learning</li>
+            <li><i class="fa-solid fa-graduation-cap"></i> M.Sc. CS &amp; IT, Jain University</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section alt">
+      <div class="wrap">
+        <div class="sec-head center reveal">
+          <p class="kicker">Skills</p>
+          <h2>What I work with</h2>
+        </div>
+        <div class="skill-grid">
+          <article class="skill-card reveal">
+            <div class="sc-icon"><i class="fa-solid fa-server"></i></div>
+            <h3>Backend</h3>
+            <ul class="chips">
+              <li>PHP</li><li>REST APIs</li><li>Python</li><li>Django</li><li>PDO</li>
+            </ul>
+          </article>
+          <article class="skill-card reveal">
+            <div class="sc-icon"><i class="fa-solid fa-display"></i></div>
+            <h3>Frontend</h3>
+            <ul class="chips">
+              <li>JavaScript</li><li>jQuery</li><li>HTML5</li><li>CSS3</li><li>Bootstrap</li><li>Responsive Design</li>
+            </ul>
+          </article>
+          <article class="skill-card reveal">
+            <div class="sc-icon"><i class="fa-solid fa-database"></i></div>
+            <h3>Databases &amp; Cloud</h3>
+            <ul class="chips">
+              <li>MySQL</li><li>AWS DynamoDB</li><li>NoSQL</li><li>AWS</li>
+            </ul>
+          </article>
+          <article class="skill-card reveal accent">
+            <div class="sc-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+            <h3>AI Integrations</h3>
+            <ul class="chips">
+              <li>Anthropic Claude API</li><li>OpenAI API</li><li>AI Chatbots</li><li>AI-generated Insights</li>
+            </ul>
+          </article>
+          <article class="skill-card reveal">
+            <div class="sc-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+            <h3>Tools</h3>
+            <ul class="chips">
+              <li>Git &amp; GitHub</li><li>VS Code</li><li>Postman</li><li>WhatsApp Business API</li>
+            </ul>
+          </article>
+          <article class="skill-card reveal">
+            <div class="sc-icon"><i class="fa-solid fa-people-group"></i></div>
+            <h3>Ways of working</h3>
+            <ul class="chips">
+              <li>Mentoring</li><li>Debugging</li><li>Performance Tuning</li><li>On-time Delivery</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="section">
+      <div class="wrap">
+        <div class="sec-head center reveal">
+          <p class="kicker">Experience</p>
+          <h2>Where I've worked</h2>
+        </div>
+
+        <ol class="timeline">
+          <li class="tl-item reveal">
+            <div class="tl-dot"></div>
+            <div class="tl-card">
+              <div class="tl-top">
+                <div>
+                  <h3>Software Developer</h3>
+                  <p class="org">Lumos Learning · Bengaluru · Full-time</p>
+                </div>
+                <span class="date">Jun 2023 – Present</span>
+              </div>
+              <ul class="bullets">
+                <li>Develop and maintain the core portal and the teacher and admin portals used daily by schools, building RESTful web services with PHP, JavaScript/jQuery, MySQL and AWS DynamoDB.</li>
+                <li>Built an AI chatbot on the <b>Anthropic Claude API</b> that assists users across the platform.</li>
+                <li>Developed <b>AI-generated summary dashboards</b> with the Claude API, turning platform data into actionable insights for teachers and admins.</li>
+                <li>Integrated <b>OpenAI's ChatGPT</b> into production websites to deliver AI-powered features.</li>
+                <li>Optimised page performance for faster load times, and owned bug resolution and responsive, cross-device fixes.</li>
+                <li>Managed the release of results for <b>30+ schools</b>, delivering on time so the marketing and business development teams could run their campaigns.</li>
+                <li>Trained <b>10+ interns</b> and currently mentor a full-time developer.</li>
+              </ul>
+              <ul class="chips sm"><li>PHP</li><li>JavaScript</li><li>MySQL</li><li>DynamoDB</li><li>Claude API</li><li>OpenAI API</li></ul>
+            </div>
+          </li>
+
+          <li class="tl-item reveal">
+            <div class="tl-dot"></div>
+            <div class="tl-card">
+              <div class="tl-top">
+                <div>
+                  <h3>Research &amp; Development Intern</h3>
+                  <p class="org">Lumos Learning · Bengaluru</p>
+                </div>
+                <span class="date">Jan 2023 – May 2023</span>
+              </div>
+              <ul class="bullets">
+                <li>Contributed to web development projects across the frontend and backend with PHP, JavaScript, jQuery and MySQL, which led to a full-time offer.</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="tl-item reveal">
+            <div class="tl-dot"></div>
+            <div class="tl-card">
+              <div class="tl-top">
+                <div>
+                  <h3>Cyber Security Intern</h3>
+                  <p class="org">Gurugram Police Cyber Cell · Haryana</p>
+                </div>
+                <span class="date">Jun 2021 – Jul 2021</span>
+              </div>
+            </div>
+          </li>
+
+          <li class="tl-item reveal">
+            <div class="tl-dot"></div>
+            <div class="tl-card">
+              <div class="tl-top">
+                <div>
+                  <h3>Intern</h3>
+                  <p class="org">Kerala Police · Thiruvananthapuram</p>
+                </div>
+                <span class="date">Oct 2019</span>
+              </div>
+              <ul class="bullets">
+                <li>Rotated through the District Crime Branch, Cyber Cell, Fingerprint and Forensic units on legal, crime and forensic subjects.</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section alt">
+      <div class="wrap">
+        <div class="sec-head center reveal">
+          <p class="kicker">Projects</p>
+          <h2>Things I've built</h2>
+        </div>
+
+        <div class="proj-grid">
+
+          <article class="proj featured reveal">
+            <div class="proj-banner pink">
+              <i class="fa-solid fa-cash-register"></i>
+              <span class="tag">Freelance</span>
+            </div>
+            <div class="proj-body">
+              <h3>PinkPOS: Billing &amp; Inventory System</h3>
+              <p class="proj-client">For Pink The Skin Studio, a cosmetics shop in Kerala</p>
+              <p>A complete point-of-sale app that runs the shop counter, built end to end from requirements to on-site installation.</p>
+              <ul class="bullets">
+                <li>Fast billing with barcode and product search, plus keyboard shortcuts for the counter</li>
+                <li>Inventory, customers, bill history and sales reports</li>
+                <li>Owner and cashier logins with role-based access</li>
+                <li>Thermal receipt printing (80mm, 58mm) and A4 invoices</li>
+                <li>Automatic hourly backups, with Google Drive sync</li>
+                <li>WhatsApp bill delivery as a PDF through Meta's WhatsApp Business API</li>
+              </ul>
+              <ul class="chips sm"><li>Python</li><li>Django</li><li>JavaScript</li><li>WhatsApp Business API</li></ul>
+            </div>
+          </article>
+
+          <article class="proj reveal">
+            <div class="proj-banner violet">
+              <i class="fa-solid fa-comments"></i>
+              <span class="tag">Lumos Learning</span>
+            </div>
+            <div class="proj-body">
+              <h3>AI Chatbot powered by Claude</h3>
+              <p>An AI assistant built on the Anthropic Claude API that helps users across the EdTech platform, integrated into the existing core, teacher and admin portals.</p>
+              <ul class="chips sm"><li>Claude API</li><li>PHP</li><li>JavaScript</li><li>MySQL</li></ul>
+            </div>
+          </article>
+
+          <article class="proj reveal">
+            <div class="proj-banner blue">
+              <i class="fa-solid fa-chart-line"></i>
+              <span class="tag">Lumos Learning</span>
+            </div>
+            <div class="proj-body">
+              <h3>AI Insight Dashboards</h3>
+              <p>AI-generated summary dashboards using the Claude API that turn platform data into actionable insights for teachers and admins.</p>
+              <ul class="chips sm"><li>Claude API</li><li>PHP</li><li>DynamoDB</li><li>jQuery</li></ul>
+            </div>
+          </article>
+
+          <article class="proj reveal">
+            <div class="proj-banner teal">
+              <i class="fa-solid fa-landmark"></i>
+              <span class="tag">Patented</span>
+            </div>
+            <div class="proj-body">
+              <h3>Digital Inscriptions</h3>
+              <p>A web platform connecting researchers and scholars with historical archives and inscriptions. I'm a co-inventor on the patent (No. 202241076662).</p>
+              <ul class="chips sm"><li>Web Platform</li><li>Research</li></ul>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- RESEARCH -->
+    <section id="research" class="section">
+      <div class="wrap">
+        <div class="sec-head center reveal">
+          <p class="kicker">Research</p>
+          <h2>Publications &amp; patent</h2>
+        </div>
+        <div class="pub-list">
+          <a class="pub reveal" href="https://www.jetir.org/view?paper=JETIR2303627" target="_blank" rel="noopener">
+            <span class="pub-ic"><i class="fa-solid fa-file-lines"></i></span>
+            <div>
+              <h3>Big Data Analytics and Machine Learning for Sales Prediction: A Comparative Study of Traditional and Modern Approaches</h3>
+              <p>JETIR · Mar 2023</p>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square ext"></i>
+          </a>
+          <div class="pub reveal">
+            <span class="pub-ic"><i class="fa-solid fa-file-lines"></i></span>
+            <div>
+              <h3>Fuel Efficiency Prediction using Big Data Analytics: A Machine Learning Approach</h3>
+              <p>JETIR · Mar 2023</p>
+            </div>
+          </div>
+          <a class="pub reveal" href="https://eprajournals.com/IJMR/article/5210" target="_blank" rel="noopener">
+            <span class="pub-ic"><i class="fa-solid fa-file-lines"></i></span>
+            <div>
+              <h3>A Study During Covid on Digital Devices Dependency &amp; Its Impact on Health</h3>
+              <p>EPRA International Journal of Multidisciplinary Research · Jun 2021</p>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square ext"></i>
+          </a>
+          <div class="pub reveal">
+            <span class="pub-ic patent"><i class="fa-solid fa-certificate"></i></span>
+            <div>
+              <h3>Patent: Digital Inscriptions</h3>
+              <p>Patent No. 202241076662</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION + AWARDS -->
+    <section id="education" class="section alt">
+      <div class="wrap">
+        <div class="sec-head center reveal">
+          <p class="kicker">Education &amp; achievements</p>
+          <h2>Background</h2>
+        </div>
+        <div class="edu-grid">
+          <article class="edu reveal">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <h3>Master of Science in CS &amp; IT</h3>
+            <p class="org">Jain University, Bengaluru</p>
+            <span class="date">2021 – 2023</span>
+            <p>Tech Club member; took part in hackathons and competitions.</p>
+          </article>
+          <article class="edu reveal">
+            <i class="fa-solid fa-microscope"></i>
+            <h3>B.Sc. (Hons) Forensic Science</h3>
+            <p class="org">Jain University, Bengaluru</p>
+            <span class="date">2018 – 2021</span>
+            <p>Research projects in forensic data analysis and investigative techniques.</p>
+          </article>
+          <article class="edu reveal">
+            <i class="fa-solid fa-award"></i>
+            <h3>Rashtrapati Scout Award</h3>
+            <p class="org">The Bharat Scouts &amp; Guides</p>
+            <span class="date">Scout volunteer since 2012</span>
+            <p>The highest award in the Scout section, presented in the name of the President of India. Also awarded the Rajyapuraskar.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section contact">
+      <div class="wrap">
+        <div class="contact-card reveal">
+          <h2>Let's work together</h2>
+          <p>I'm happy to talk about full stack, PHP and AI integration work. The quickest way to reach me is email.</p>
+          <div class="contact-actions">
+            <a href="mailto:saranprakash50@gmail.com" class="btn btn-light"><i class="fa-solid fa-envelope"></i> saranprakash50@gmail.com</a>
+            <a href="tel:+919380016636" class="btn btn-outline-light"><i class="fa-solid fa-phone"></i> +91 93800 16636</a>
+          </div>
+          <div class="socials light">
+            <a href="https://www.linkedin.com/in/saranprakash/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://github.com/Saran-prakash" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="resume.pdf" download aria-label="Download resume"><i class="fa-solid fa-file-arrow-down"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="wrap foot-in">
+      <p>© <span id="year">2026</span> J Saran Prakash</p>
+      <a href="#top">Back to top <i class="fa-solid fa-arrow-up"></i></a>
     </div>
-  </div>
-</div>
+  </footer>
 
-<!-- ── FOOTER ────────────────────────────────────────── -->
-<footer>
-  <p>Crafted with care by <strong>J Saran Prakash</strong> &nbsp;·&nbsp; © 2026 All Rights Reserved</p>
-</footer>
-
-<script>
-  // Mobile menu
-  const toggle = document.getElementById('menu-toggle');
-  const navLinks = document.getElementById('nav-links');
-  toggle.addEventListener('click', () => navLinks.classList.toggle('active'));
-  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('active')));
-
-  // Scroll reveal
-  const revealEls = document.querySelectorAll('.reveal');
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
-  }, { threshold: 0.12 });
-  revealEls.forEach(el => io.observe(el));
-
-  // Smooth scroll for nav links
-  document.querySelectorAll('a[href^="#"]').forEach(a => {
-    a.addEventListener('click', e => {
-      const t = document.querySelector(a.getAttribute('href'));
-      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  <script>
+    // Mobile menu
+    const toggle = document.querySelector('.nav-toggle');
+    const links = document.getElementById('nav-links');
+    toggle.addEventListener('click', () => {
+      const open = links.classList.toggle('open');
+      toggle.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', open);
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     });
-  });
-</script>
+    links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      links.classList.remove('open');
+      toggle.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }));
+
+    // Shadow on scroll
+    const nav = document.querySelector('.nav');
+    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 10);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Highlight active section in menu
+    const sections = [...document.querySelectorAll('main section[id]')];
+    const navMap = new Map([...links.querySelectorAll('a')].map(a => [a.getAttribute('href').slice(1), a]));
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          navMap.forEach(a => a.classList.remove('active'));
+          const a = navMap.get(e.target.id);
+          if (a) a.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach(s => spy.observe(s));
+
+    // Reveal on scroll
+    const reveal = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => reveal.observe(el));
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
